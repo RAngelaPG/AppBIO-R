@@ -98,9 +98,10 @@ groups[,1]=as.numeric(as.factor(groups[,1]))
             heT=HE 																	## Population He              			
             heW=unlist(heW)
             nummark=c(dim(tfreq)[2],unlist(nummark))
-            heB=heT-mean(heW,na.rm=TRUE) 																## Among individuals whitin groups He 
+            heB=heT-mean(as.numeric(heW),na.rm=TRUE) 																## Among individuals whitin groups He 
             Fst=heB/heT 																	## Diversity among groups (estadistico F wright el grado de 
-                                                         ## diferencia genetica entre las poblaciones, en funcion de las frecuencias alelicas            
+                                                         ## diferencia genetica entre las poblaciones, en funcion de las frecuencias alelicas    
+		   if(Fst<=0){Fst=0}
             div2=cbind(t(t(c("Diversity among groups","Diversity within group",rep("",(length(heW)-1))))),t(t(c("",seq(1:ngroup)))),t(t(c(Fst,heW))))
             div2=cbind(div2,nummark)
 			
@@ -174,11 +175,11 @@ groups[,1]=as.numeric(as.factor(groups[,1]))
                heB=heT-mean(as.numeric(heWe),na.rm=TRUE) 	  ## Among individuals whitin groups He 			   			   
 			}else{
                 heT=HE 							  ## Population He                        
-                heB=heT-mean(heW,na.rm=TRUE) 	  ## Among individuals whitin groups He 
+                heB=heT-mean(as.numeric(heW),na.rm=TRUE) 	  ## Among individuals whitin groups He 
 			}
             Fst=heB/heT 								  ## Diversity among groups (estadistico F wright el grado de 			
                                                           ## diferencia genetica entre las poblaciones, en funcion de las frecuencias alelicas
-            		
+            if(Fst<=0){Fst=0}		
             div2=cbind(t(t(c("Diversity among groups","Diversity within group",rep("",(length(heW)-1))))),t(t(c("",levels(as.factor(pp[,1]))))),t(t(c(Fst,heW))))
             div2=cbind(div2,nummark)
             agc.env=as.data.frame(groups[,1])
